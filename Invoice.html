@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.5;
+            color: #404040;
+        }
+
+        @page {
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+            }
+        }
+
+        /* .container {
+            padding: 1rem  0;
+        } */
+
+        .header {
+            padding: 1.5rem 3.5rem;
+        }
+
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .logo {
+            height: 3rem;
+            display: block;
+        }
+
+        .header-info {
+            display: flex;
+            font-size: 0.875rem
+        }
+
+        .info-table {
+            border-collapse: collapse;
+        }
+
+        .info-cell-left {
+            border-right: 1px solid #e5e7eb;
+            padding-right: 1rem;
+        }
+
+        .info-cell-right {
+            padding-left: 1rem;
+        }
+
+        .info-label {
+            white-space: nowrap;
+            color: #94a3b8;
+            text-align: right;
+        }
+
+        .info-value {
+            white-space: nowrap;
+            font-weight: 700;
+            color: #030712;
+            text-align: right;
+        }
+
+        .company-section {
+            background-color: #f1f5f9;
+            padding: 1.5rem 3.5rem;
+            font-size: 0.875rem;
+        }
+
+        .company-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .company-info {
+            color: #525252;
+            width: 50%;
+            vertical-align: top;
+        }
+
+        .company-info-right {
+            color: #525252;
+            width: 50%;
+            vertical-align: top;
+            text-align: right;
+        }
+
+        .company-name {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .company-info p,
+        .company-info-right p {
+            margin-bottom: 0.25rem;
+        }
+
+        .items-section {
+            padding: 2.5rem 3.5rem 0 3.5rem;
+            font-size: 0.875rem;
+            color: #404040;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .items-table thead td {
+            border-bottom: 2px solid #070707;
+            padding-bottom: 0.75rem;
+            font-weight: 700;
+            color: #030712;
+        }
+
+        .items-table thead td:first-child {
+            padding-left: 0.75rem;
+        }
+
+        .items-table thead td:nth-child(2) {
+            padding-left: 0.5rem;
+        }
+
+        .items-table thead td:nth-child(3) {
+            padding-left: 0.5rem;
+            text-align: right;
+        }
+
+        .items-table thead td:nth-child(4) {
+            padding-left: 0.5rem;
+            text-align: center;
+        }
+
+        .items-table thead td:nth-child(5) {
+            padding-left: 0.5rem;
+            text-align: center;
+        }
+
+        .items-table thead td:nth-child(6) {
+            padding-left: 0.5rem;
+            text-align: right;
+        }
+
+        .items-table thead td:last-child {
+            padding-left: 0.5rem;
+            padding-right: 0.75rem;
+            text-align: right;
+        }
+
+        .items-table tbody tr td {
+            padding: 0.75rem 0;
+        }
+
+        .items-table tbody tr td:first-child {
+            padding-left: 0.75rem;
+        }
+
+        .items-table tbody tr td:nth-child(2) {
+            padding-left: 0.5rem;
+        }
+
+        .items-table tbody tr td:nth-child(3) {
+            padding-left: 0.5rem;
+            text-align: right;
+
+        }
+
+        .items-table tbody tr td:nth-child(4) {
+            padding-left: 0.5rem;
+            text-align: center;
+        }
+
+        .items-table tbody tr td:nth-child(5) {
+            padding-left: 0.5rem;
+            text-align: center;
+        }
+
+        .items-table tbody tr td:nth-child(6) {
+            padding-left: 0.5rem;
+            text-align: right;
+        }
+
+        .items-table tbody tr td:last-child {
+            padding-left: 0.5rem;
+            text-align: right;
+        }
+
+        .totals-wrapper {
+            width: 100%;
+            border-collapse: collapse;
+
+        }
+
+        .totals-table {
+            border-collapse: collapse;
+        }
+
+        .total-row td {
+            padding: 0.75rem;
+        }
+
+        .total-row td:first-child {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .total-row td:last-child {
+            border-bottom: 1px solid #e5e7eb;
+            text-align: right;
+        }
+
+        .total-label {
+            white-space: nowrap;
+            color: #94a3b8;
+        }
+
+        .total-value {
+            white-space: nowrap;
+            font-weight: 700;
+            color: #030712;
+        }
+
+        .vat-row td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .vat-row td:last-child {
+            text-align: right;
+        }
+
+        .grand-total-row td {
+            padding: 0.75rem;
+        }
+
+        .grand-total-row td:last-child {
+            text-align: right;
+        }
+
+        .grand-total-label,
+        .grand-total-value {
+            white-space: nowrap;
+            font-weight: 700;
+            color: #030303;
+        }
+
+        .payment-info {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-end;
+            width: 100%;
+        }
+
+        .payment-section {
+            padding: 0 3.5rem;
+            font-size: 0.875rem;
+            color: #404040;
+            margin-bottom: 1rem;
+        }
+
+        .payment-title {
+            color: #030712;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-section p {
+            margin-bottom: 0.25rem;
+        }
+
+        .signature-section {
+            padding: 0 3.5rem;
+            margin: 1rem 1.5rem;
+            text-align: right;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.875rem;
+        }
+
+        .notes-section {
+            padding: 2.5rem 0 0 3.5rem;
+            font-size: 0.875rem;
+            color: #404040;
+        }
+
+        .notes-title {
+            color: #030712;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer {
+            width: 100%;
+            /* background-color: #f1f5f9; */
+            color: #525252;
+            text-align: center;
+            font-size: 0.75rem;
+            padding: 0.75rem 0;
+        }
+
+        .footer-separator {
+            color: #cbd5e1;
+            padding: 0 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header" style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%;">
+            <div class="">
+                <img src="https://raw.githubusercontent.com/templid/email-templates/main/templid-dynamic-templates/invoice-02/brand-sample.png"
+                    alt="Company Logo" class="logo">
+            </div>
+            <div class="header-info">
+                <div class="info-cell-left">
+                    <p class="info-label">Date</p>
+                    <p class="info-value">April 26, 2023</p>
+                </div>
+                <div class="info-cell-right">
+                    <p class="info-label">Invoice #</p>
+                    <p class="info-value">BRA-00335</p>
+                </div>
+            </div>
+        </div>
+        <!-- Company Information Section -->
+        <div class="company-section">
+            <table class="company-table">
+                <tr>
+                    <td class="company-info">
+                        <p class="company-name">Supplier Company INC</p>
+                        <p>Number: 23456789</p>
+                        <p>VAT: 23456789</p>
+                        <p>6622 Abshire Mills</p>
+                        <p>Port Orlofurt, 05820</p>
+                        <p>United States</p>
+                    </td>
+                    <td class="company-info-right">
+                        <p class="company-name">Customer Company</p>
+                        <p>Number: 123456789</p>
+                        <p>VAT: 23456789</p>
+                        <p>9552 Vandervort Spurs</p>
+                        <p>Paradise, 43325</p>
+                        <p>United States</p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Items Section -->
+        <div class="items-section">
+            <table class="items-table">
+                <thead>
+                    <tr>
+                        <td>SN</td>
+                        <td>Product details</td>
+                        <td>Price</td>
+                        <td>Qty.</td>
+                        <td>VAT</td>
+                        <td>Subtotal</td>
+                        <td>Subtotal + VAT</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>IIG</td>
+                        <td>150.00</td>
+                        <td>1</td>
+                        <td>20%</td>
+                        <td>150.00</td>
+                        <td>180.00</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>GGC</td>
+                        <td>60.00</td>
+                        <td>2</td>
+                        <td>20%</td>
+                        <td>120.00</td>
+                        <td>144.00</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>FAN</td>
+                        <td>50.00</td>
+                        <td>1</td>
+                        <td>20%</td>
+                        <td>50.00</td>
+                        <td>60.00</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>BDIX</td>
+                        <td>50.00</td>
+                        <td>1</td>
+                        <td>20%</td>
+                        <td>50.00</td>
+                        <td>60.00</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>CDN</td>
+                        <td>50.00</td>
+                        <td>1</td>
+                        <td>20%</td>
+                        <td>50.00</td>
+                        <td>60.00</td>
+                    </tr>
+                    <tr>
+                        <td colspan="7" style="border: none;">
+                            <table class="totals-wrapper">
+                                <tr>
+                                    <td style="width: 100%;"></td>
+                                    <td>
+                                        <table class="totals-table">
+                                            <tr class="total-row">
+                                                <td>
+                                                    <div class="total-label">Net total:</div>
+                                                </td>
+                                                <td>
+                                                    <div class="total-value">320.00</div>
+                                                </td>
+                                            </tr>
+                                            <tr class="vat-row">
+                                                <td>
+                                                    <div class="total-label">VAT total:</div>
+                                                </td>
+                                                <td>
+                                                    <div class="total-value">64.00</div>
+                                                </td>
+                                            </tr>
+                                            <tr class="grand-total-row">
+                                                <td>
+                                                    <div class="grand-total-label">Total:</div>
+                                                </td>
+                                                <td>
+                                                    <div class="grand-total-value">384.00</div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="payment-info">
+
+            <!-- Payment Details Section -->
+            <div class="payment-section">
+                <p class="payment-title">PAYMENT DETAILS</p>
+                <p>Banks of Banks</p>
+                <p>Bank/Sort Code: 000000</p>
+                <p>Account Number: 0000000</p>
+                <p>Payment Reference: BRA-0000</p>
+            </div>
+
+            <!-- Signature Section -->
+            <div class="signature-section">
+                <div>Authorized Signature</div>
+            </div>
+
+        </div>
+
+        <!-- Notes Section -->
+        <div class="notes-section">
+            <p class="notes-title">Notes</p>
+            <p class="notes-text">Please make the full payment of the invoice within 1-7 days. Terms may apply for
+                late payments </p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            Supplier Company
+            <span class="footer-separator">|</span>
+            info@company.com
+            <span class="footer-separator">|</span>
+            +880-19-18166643
+        </footer>
+    </div>
+</body>
+
+</html>
